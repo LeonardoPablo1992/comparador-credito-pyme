@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0369a1;--navy-2:#0284c7;--navy-3:#075985;--sky:#0ea5e9;--sky-bg:#e0f2fe;--soft:#f0f9ff;--deep:#0c4a6e;
+  --navy:#a16207;--navy-2:#a16207;--navy-3:#713f12;--sky:#facc15;--sky-bg:#fef9c3;--soft:#fefce8;--deep:#422006;--ink:#1c1917;
   --ok:#1b8a5a;--ok-bg:#e8f5ef;--warn:#a86a00;--warn-bg:#fdf3e0;--bad:#b3261e;--bad-bg:#fdecea;
   --fg:#1a1d22;--fg-2:#525a66;--fg-3:#8a919b;--line:#e3e6ea;--r:16px;
   --font:'Red Hat Display',system-ui,-apple-system,sans-serif;
@@ -23,29 +23,29 @@ a{color:var(--navy-2)}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .over{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2)}
-.card{background:#fff;border:1px solid var(--sky-bg);border-radius:var(--r);box-shadow:0 2px 18px rgba(3,105,161,.07);padding:26px}
+.card{background:#fff;border:1px solid var(--sky-bg);border-radius:var(--r);box-shadow:0 2px 18px rgba(161,98,7,.08);padding:26px}
 .muted{color:var(--fg-3);font-size:13px}
 .sample{display:inline-block;font-size:12px;font-weight:500;color:var(--fg-2);border:1px dashed var(--fg-3);border-radius:40px;padding:2px 10px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:40px;text-decoration:none;border:0;cursor:pointer}
-.btn.wh{background:#fff;color:var(--navy)}.btn.wh:hover{background:var(--sky-bg)}
-.btn.gh{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.wh{background:var(--ink);color:#fde047}.btn.wh:hover{background:#000}
+.btn.gh{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(28,25,23,.25)}
 nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
 .brand{font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:2px}
 .links a{color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .links a:hover{color:var(--navy);background:var(--soft)}
-.hero{background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:72px 0 64px}
+.hero{border-bottom:1px solid #eab308;background:linear-gradient(160deg,#fef08a 0%,#fde047 45%,#facc15 100%);color:var(--ink);padding:72px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.hero .over{color:#bae6fd}
+.hero .over{color:#713f12}
 .hero h1{font-size:54px;line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:12px 0 14px}
-.hero p.lead{font-size:19px;color:#f0f9ff;max-width:54ch}
-.hero .note{margin-top:18px;font-size:13px;color:#d7eefc}
+.hero p.lead{font-size:19px;color:#292524;max-width:54ch}
+.hero .note{margin-top:18px;font-size:13px;color:#44403c}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hstat{background:rgba(255,255,255,.12);border-radius:var(--r);padding:18px}
+.hstat{background:rgba(255,255,255,.55);border-radius:var(--r);padding:18px}
 .hstat b{display:block;font-size:22px;font-weight:800;line-height:1.2}
-.hstat span{display:block;margin-top:4px;font-size:13px;color:#d7eefc}
+.hstat span{display:block;margin-top:4px;font-size:13px;color:#44403c}
 section.block{padding:72px 0 0}
 .head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px 40px;margin-bottom:26px}
 .head h2{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-top:6px;line-height:1.15}
@@ -66,10 +66,10 @@ section.block{padding:72px 0 0}
 .bcard{border-radius:14px;padding:16px;background:var(--soft);border:1px solid var(--sky-bg)}
 .bcard.main{background:var(--navy);border-color:var(--navy);color:#fff}
 .bcard span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2)}
-.bcard.main span{color:#bae6fd}
+.bcard.main span{color:#fef08a}
 .bcard b{display:block;font-size:20px;font-weight:800;margin-top:4px;line-height:1.2}
 .bcard small{display:block;font-size:13px;color:var(--fg-2);margin-top:2px}
-.bcard.main small{color:#d7eefc}
+.bcard.main small{color:#fefce8}
 .tbl-wrap{overflow-x:auto}
 table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
 .cmp th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);padding:8px 6px;border-bottom:2px solid var(--navy)}
@@ -78,7 +78,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
 .cmp tr.sel td{background:var(--soft)}
 .cmp tr.no td{color:var(--fg-3)}
 .cmp tbody tr{cursor:pointer}
-.cmp tbody tr:hover td{background:#f8fbfe}
+.cmp tbody tr:hover td{background:#fffbeb}
 .inst b{display:block;color:var(--fg)}
 .inst small{color:var(--fg-3);font-size:12px}
 .tagx{display:inline-block;font-size:11px;font-weight:800;border-radius:40px;padding:3px 9px;white-space:nowrap}
@@ -161,7 +161,7 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
 .qd.tr{left:50%;top:0}.qd.bl{left:0;top:50%;justify-content:flex-end}.qd.br{left:50%;top:50%;justify-content:flex-end}
 .dot{position:absolute;z-index:2;width:30px;height:30px;transform:translate(-50%,50%);border-radius:50%;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;cursor:pointer;background:var(--navy)}
 .dot.v2{background:#fff;color:var(--navy);border:2px dashed var(--navy)}
-.dot:hover,.dot[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(14,165,233,.45)}
+.dot:hover,.dot[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(234,179,8,.55)}
 .mxleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-2);margin-top:10px}
 .mxleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px}
 .opp h3{font-size:19px;color:var(--fg);margin:6px 0 10px;line-height:1.25}
@@ -200,8 +200,8 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
 .rdet h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px}
 .rdet p,.rdet li{font-size:14px;color:#2b3038}
 .rdet ul{margin:0;padding-left:18px;display:grid;gap:4px}
-footer{margin-top:72px;background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:48px 0}
-footer p{color:#d7eefc;margin-top:6px}
+footer{margin-top:72px;color:var(--ink)!important;background:linear-gradient(160deg,#fef08a 0%,#fde047 45%,#facc15 100%);color:#fff;padding:48px 0}
+footer p{color:#44403c;margin-top:6px}
 @media (max-width:980px){.links{display:none}.params{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.hero .wrap,.head,.calc,.charts,.biz,.scope,.mxw,.rdet{grid-template-columns:1fr}.biz .wide{grid-column:auto}.best{grid-template-columns:1fr}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.road::before{display:none}.flowm{grid-template-columns:1fr;gap:6px}.hero h1{font-size:40px}}
 @media (max-width:560px){.wrap{padding:0 16px}.params{grid-template-columns:1fr}.head h2{font-size:27px}.plot{aspect-ratio:1/1}.qd span{display:none}.shift{grid-template-columns:1fr}.hb{grid-template-columns:90px 1fr 80px}}
@@ -349,11 +349,11 @@ function sh(v){return v>=1e6?(v/1e6).toLocaleString('es-MX',{maximumFractionDigi
 
 /* ---------- fictional lenders ---------- */
 var LENDERS=[
- {n:'Banco Delta',k:'Banca comercial',rate:.17,com:.01,min:500000,max:10000000,maxT:48,days:20,score:'alto',age:2,sales:10000000,dest:['cap','inv','rees'],c:'#0c4a6e'},
- {n:'Caja Beta',k:'SOFIPO',rate:.21,com:.015,min:50000,max:1000000,maxT:24,days:10,score:'medio',age:1,sales:1000000,dest:['cap','inv'],c:'#0369a1'},
- {n:'Arrendadora Épsilon',k:'Arrendadora · equipo',rate:.19,com:.02,min:200000,max:5000000,maxT:60,days:12,score:'medio',age:1,sales:3000000,dest:['inv'],c:'#0ea5e9'},
- {n:'Financiera Alfa',k:'SOFOM',rate:.24,com:.025,min:100000,max:3000000,maxT:36,days:5,score:'medio',age:1,sales:2000000,dest:['cap','inv','rees'],c:'#38bdf8'},
- {n:'Fintech Gamma',k:'Fintech',rate:.32,com:.03,min:20000,max:800000,maxT:18,days:2,score:'bajo',age:.5,sales:500000,dest:['cap'],c:'#7dd3fc'}];
+ {n:'Banco Delta',k:'Banca comercial',rate:.17,com:.01,min:500000,max:10000000,maxT:48,days:20,score:'alto',age:2,sales:10000000,dest:['cap','inv','rees'],c:'#422006'},
+ {n:'Caja Beta',k:'SOFIPO',rate:.21,com:.015,min:50000,max:1000000,maxT:24,days:10,score:'medio',age:1,sales:1000000,dest:['cap','inv'],c:'#a16207'},
+ {n:'Arrendadora Épsilon',k:'Arrendadora · equipo',rate:.19,com:.02,min:200000,max:5000000,maxT:60,days:12,score:'medio',age:1,sales:3000000,dest:['inv'],c:'#eab308'},
+ {n:'Financiera Alfa',k:'SOFOM',rate:.24,com:.025,min:100000,max:3000000,maxT:36,days:5,score:'medio',age:1,sales:2000000,dest:['cap','inv','rees'],c:'#facc15'},
+ {n:'Fintech Gamma',k:'Fintech',rate:.32,com:.03,min:20000,max:800000,maxT:18,days:2,score:'bajo',age:.5,sales:500000,dest:['cap'],c:'#fde68a'}];
 var SC={alto:0,medio:1,bajo:2},ADJ={alto:-.02,medio:0,bajo:.04},PNAME={cap:'capital de trabajo',inv:'inversión',rees:'reestructura'};
 var purpose='inv',score='medio',moment='crecimiento';
 var MOM={arranque:{d:'cap',age:'0.5',t:'Arranque',r:'Financiar capital de trabajo con montos chicos y plazos cortos. Las fintech y las SOFIPO suelen ser la puerta de entrada; el objetivo es construir historial.'},
