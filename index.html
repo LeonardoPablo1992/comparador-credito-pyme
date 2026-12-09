@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador de crédito pyme · Caso de producto</title>
+<meta name="description" content="Comparador de crédito para pymes que actúa como casa broker: calculadora, comparación de instituciones ficticias, análisis de negocio y producto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0369a1;--navy-2:#0284c7;--navy-3:#075985;--sky:#0ea5e9;--sky-bg:#e0f2fe;--soft:#f0f9ff;--deep:#0c4a6e;
+  --ok:#1b8a5a;--ok-bg:#e8f5ef;--warn:#a86a00;--warn-bg:#fdf3e0;--bad:#b3261e;--bad-bg:#fdecea;
+  --fg:#1a1d22;--fg-2:#525a66;--fg-3:#8a919b;--line:#e3e6ea;--r:16px;
+  --font:'Red Hat Display',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;font-family:var(--font)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--fg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--navy-2)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.over{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2)}
+.card{background:#fff;border:1px solid var(--sky-bg);border-radius:var(--r);box-shadow:0 2px 18px rgba(3,105,161,.07);padding:26px}
+.muted{color:var(--fg-3);font-size:13px}
+.sample{display:inline-block;font-size:12px;font-weight:500;color:var(--fg-2);border:1px dashed var(--fg-3);border-radius:40px;padding:2px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:40px;text-decoration:none;border:0;cursor:pointer}
+.btn.wh{background:#fff;color:var(--navy)}.btn.wh:hover{background:var(--sky-bg)}
+.btn.gh{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px}
+.links a{color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover{color:var(--navy);background:var(--soft)}
+.hero{background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero .over{color:#bae6fd}
+.hero h1{font-size:54px;line-height:1.04;font-weight:800;letter-spacing:-.02em;margin:12px 0 14px}
+.hero p.lead{font-size:19px;color:#f0f9ff;max-width:54ch}
+.hero .note{margin-top:18px;font-size:13px;color:#d7eefc}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hstat{background:rgba(255,255,255,.12);border-radius:var(--r);padding:18px}
+.hstat b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.hstat span{display:block;margin-top:4px;font-size:13px;color:#d7eefc}
+section.block{padding:72px 0 0}
+.head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px 40px;margin-bottom:26px}
+.head h2{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-top:6px;line-height:1.15}
+.head p{color:var(--fg-2)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.form h3{font-size:18px;color:var(--navy)}
+.f{margin-top:14px}
+.f label{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--fg-2);margin-bottom:6px}
+.f label output{font-weight:800;color:var(--fg)}
+.f input[type=range]{width:100%;accent-color:var(--navy-2)}
+.f select{width:100%;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--fg)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:40px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
+.pills button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.bcard{border-radius:14px;padding:16px;background:var(--soft);border:1px solid var(--sky-bg)}
+.bcard.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.bcard span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2)}
+.bcard.main span{color:#bae6fd}
+.bcard b{display:block;font-size:20px;font-weight:800;margin-top:4px;line-height:1.2}
+.bcard small{display:block;font-size:13px;color:var(--fg-2);margin-top:2px}
+.bcard.main small{color:#d7eefc}
+.tbl-wrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.cmp th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);padding:8px 6px;border-bottom:2px solid var(--navy)}
+.cmp th.r,.cmp td.r{text-align:right}
+.cmp td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+.cmp tr.sel td{background:var(--soft)}
+.cmp tr.no td{color:var(--fg-3)}
+.cmp tbody tr{cursor:pointer}
+.cmp tbody tr:hover td{background:#f8fbfe}
+.inst b{display:block;color:var(--fg)}
+.inst small{color:var(--fg-3);font-size:12px}
+.tagx{display:inline-block;font-size:11px;font-weight:800;border-radius:40px;padding:3px 9px;white-space:nowrap}
+.tagx.ok{background:var(--ok-bg);color:var(--ok)}.tagx.no{background:var(--bad-bg);color:var(--bad)}.tagx.top{background:var(--sky-bg);color:var(--navy)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.charts h4{font-size:15px;color:var(--navy);margin-bottom:10px}
+.hb{display:grid;grid-template-columns:120px 1fr 92px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.hb .tr{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.hb .fl{height:100%;border-radius:8px;background:var(--sky);transition:width .5s ease}
+.hb .fl.int{background:var(--deep)}
+.hb output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.svgc svg{width:100%;height:auto;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-2);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.why{margin-top:14px;font-size:14px;background:var(--soft);border-radius:10px;padding:12px 14px}
+.disc{margin-top:12px;font-size:12px;color:var(--fg-3)}
+
+/* analysis */
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.biz .card{padding:20px}
+.biz h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px}
+.biz p,.biz li{font-size:14px;color:#2b3038}
+.biz ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.biz li::marker{color:var(--sky)}
+.biz .wide{grid-column:span 2}
+.flowm{display:grid;grid-template-columns:1fr 40px 1.2fr 40px 1fr;align-items:center;margin-top:6px}
+.nd{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;background:#fff}
+.nd b{display:block;font-size:14px;color:var(--navy)}
+.nd.core{background:var(--navy);color:#fff;border-color:var(--navy)}.nd.core b{color:#fff}
+.ar{text-align:center;color:var(--sky);font-weight:800;font-size:12px;line-height:1.2}
+.lever{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:8px;font-size:14px}
+.lever b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sky-bg);color:var(--navy-3);font-size:13px}
+.risk-t{width:100%;border-collapse:collapse;font-size:14px}
+.risk-t th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);padding:6px 8px;border-bottom:2px solid var(--sky)}
+.risk-t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.risk-t tr:last-child td{border-bottom:0}
+.lv{font-size:11px;font-weight:800;border-radius:40px;padding:2px 8px}
+.lv.h{background:var(--bad-bg);color:var(--bad)}.lv.m{background:var(--warn-bg);color:var(--warn)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.scope h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.scope ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.scope li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ic.in{background:var(--ok-bg);color:var(--ok)}.ic.out{background:var(--bad-bg);color:var(--bad)}
+.scope li small{display:block;color:var(--fg-3);font-size:13px}
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.param{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.param .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2)}
+.param b{display:block;font-size:16px;margin-top:4px}
+.param p{font-size:14px;color:var(--fg-2);margin-top:6px}
+.mxt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.mxt h3{font-size:20px;color:var(--navy)}
+.seg{display:inline-flex;padding:3px;border-radius:40px;background:var(--soft)}
+.seg button{border:0;background:transparent;border-radius:40px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mxw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.mx{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.ylab,.xlab{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-2)}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg)}
+.ylab b,.xlab b{font-size:13px;color:var(--fg)}
+.xlab{grid-column:2}
+.plot{position:relative;aspect-ratio:16/10;border-left:2px solid var(--fg);border-bottom:2px solid var(--fg);background:#fff}
+.plot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.plot::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.qd{position:absolute;width:50%;height:50%;padding:10px 12px;font-size:12px;line-height:1.3;color:var(--fg-2);display:flex;flex-direction:column}
+.qd b{font-size:13px;color:var(--fg)}
+.qd.tl{left:0;top:0;background:var(--sky-bg)}.qd.tl b{color:var(--navy-3)}
+.qd.tr{left:50%;top:0}.qd.bl{left:0;top:50%;justify-content:flex-end}.qd.br{left:50%;top:50%;justify-content:flex-end}
+.dot{position:absolute;z-index:2;width:30px;height:30px;transform:translate(-50%,50%);border-radius:50%;border:2px solid #fff;color:#fff;font-size:12px;font-weight:800;cursor:pointer;background:var(--navy)}
+.dot.v2{background:#fff;color:var(--navy);border:2px dashed var(--navy)}
+.dot:hover,.dot[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(14,165,233,.45)}
+.mxleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-2);margin-top:10px}
+.mxleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.opp h3{font-size:19px;color:var(--fg);margin:6px 0 10px;line-height:1.25}
+.st{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:40px;padding:3px 9px;background:var(--sky-bg);color:var(--navy)}
+.shift{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;margin-top:6px}
+.shift div{border-radius:8px;padding:10px 12px;font-size:14px;background:#f4f5f7}
+.shift div.to{background:var(--sky-bg)}
+.shift small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
+.shift div.to small{color:var(--navy)}
+.shift span.a{align-self:center;color:var(--fg-3);text-align:center}
+.meters{display:grid;gap:8px;margin-top:14px}
+.meter{display:grid;grid-template-columns:70px 1fr 30px;gap:10px;align-items:center;font-size:12px;font-weight:500}
+.meter .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;border-radius:4px;background:var(--deep)}
+.meter.imp .fill{background:var(--sky)}
+.meter output{text-align:right;font-weight:800}
+.quad{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sky-bg);color:var(--navy);border-radius:4px;padding:4px 8px}
+.whyx{margin-top:12px;font-size:14px;color:#2b3038}
+.rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:26px 1fr 1fr 40px;gap:10px;align-items:center;border:0;background:transparent;padding:6px;border-radius:8px;cursor:pointer;text-align:left;font-size:13px}
+.rk:hover,.rk[aria-pressed="true"]{background:var(--soft)}
+.rk .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--navy);color:#fff}
+.rk .n.v2{background:#fff;color:var(--navy);border:2px dashed var(--navy)}
+.rk .tr{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.rk .fl{display:block;height:100%;border-radius:6px;background:var(--sky)}
+.rk output{font-weight:800;text-align:right}
+.hide{display:none!important}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:8px}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:3px;background:var(--sky-bg)}
+.rs{position:relative;display:grid;justify-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:0 4px;text-align:center}
+.rs .d{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--sky);display:grid;place-items:center;font-weight:800;color:var(--navy);position:relative;z-index:1}
+.rs[aria-pressed="true"] .d{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.rs b{font-size:13px;line-height:1.25}
+.rs small{font-size:12px;color:var(--fg-3)}
+.rdet{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.rdet h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px}
+.rdet p,.rdet li{font-size:14px;color:#2b3038}
+.rdet ul{margin:0;padding-left:18px;display:grid;gap:4px}
+footer{margin-top:72px;background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:48px 0}
+footer p{color:#d7eefc;margin-top:6px}
+@media (max-width:980px){.links{display:none}.params{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.hero .wrap,.head,.calc,.charts,.biz,.scope,.mxw,.rdet{grid-template-columns:1fr}.biz .wide{grid-column:auto}.best{grid-template-columns:1fr}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.road::before{display:none}.flowm{grid-template-columns:1fr;gap:6px}.hero h1{font-size:40px}}
+@media (max-width:560px){.wrap{padding:0 16px}.params{grid-template-columns:1fr}.head h2{font-size:27px}.plot{aspect-ratio:1/1}.qd span{display:none}.shift{grid-template-columns:1fr}.hb{grid-template-columns:90px 1fr 80px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Comparador de crédito pyme</a>
+  <div class="links"><a href="#calculadora">Calculadora</a><a href="#negocio">Negocio</a><a href="#producto">Producto</a><a href="#matriz">Matriz</a><a href="#trayectoria">Trayectoria</a></div>
+  <a class="brand" style="font-weight:700;font-size:14px" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Portafolio ↗</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="over">Caso de producto · Fintech y crédito pyme</p>
+    <h1>Comparador de crédito pyme</h1>
+    <p class="lead">Un broker de crédito digital: la pyme describe lo que necesita y recibe, en una sola pantalla, las ofertas de varias instituciones comparadas por costo total, CAT, pago mensual y tiempo de respuesta.</p>
+    <div class="cta"><a class="btn wh" href="#calculadora">Usar la calculadora</a><a class="btn gh" href="#negocio">Ver el análisis</a></div>
+    <p class="note">Basado en mi experiencia como cofundador de una firma de productos financieros para pymes. Instituciones, tasas y montos son ficticios e ilustrativos; no es una oferta de crédito.</p>
+  </div>
+  <div class="hstats">
+    <div class="hstat"><b>5 instituciones</b><span>ficticias, con reglas de elegibilidad distintas</span></div>
+    <div class="hstat"><b>CAT y costo total</b><span>no solo la tasa de interés</span></div>
+    <div class="hstat"><b>3 destinos</b><span>capital de trabajo, inversión y reestructura</span></div>
+    <div class="hstat"><b>Gratis para la pyme</b><span>el broker cobra a la institución</span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="block" id="calculadora"><div class="wrap">
+  <div class="head"><div><p class="over">01 · Calculadora</p><h2>Compara ofertas como lo haría un broker</h2></div><p>Las ofertas se ordenan por CAT entre las instituciones donde la pyme sí califica. <span class="sample">Datos ficticios</span></p></div>
+  <div class="calc">
+    <div class="card form">
+      <h3>Tu necesidad</h3>
+      <div class="f"><label for="amt">Monto <output id="oAmt"></output></label><input id="amt" type="range" min="50000" max="5000000" step="50000" value="800000"></div>
+      <div class="f"><label for="term">Plazo <output id="oTerm"></output></label><input id="term" type="range" min="6" max="60" step="6" value="24"></div>
+      <div class="f"><label>Destino del crédito</label><div class="pills" id="purpose"><button type="button" data-v="cap" aria-pressed="true">Capital de trabajo</button><button type="button" data-v="inv" aria-pressed="false">Inversión</button><button type="button" data-v="rees" aria-pressed="false">Reestructura</button></div></div>
+      <div class="f"><label for="sales">Ventas anuales <output id="oSales"></output></label><input id="sales" type="range" min="500000" max="50000000" step="500000" value="6000000"></div>
+      <div class="f"><label for="age">Antigüedad del negocio</label><select id="age"><option value="0.5">Menos de 1 año</option><option value="1.5">1 a 2 años</option><option value="3" selected>2 a 5 años</option><option value="6">Más de 5 años</option></select></div>
+      <div class="f"><label>Historial crediticio</label><div class="pills" id="score"><button type="button" data-v="alto" aria-pressed="false">Bueno</button><button type="button" data-v="medio" aria-pressed="true">Regular</button><button type="button" data-v="bajo" aria-pressed="false">Limitado</button></div></div>
+    </div>
+    <div>
+      <div class="best" id="best"></div>
+      <div class="card">
+        <div class="tbl-wrap"><table class="cmp" id="cmp"></table></div>
+        <div class="why" id="why"></div>
+        <p class="disc">Cálculo con pagos fijos mensuales (amortización francesa) y comisión por apertura descontada del monto. CAT aproximado sin IVA, solo con fines ilustrativos.</p>
+      </div>
+      <div class="charts">
+        <div class="card"><h4>Costo total del crédito</h4><div id="costBars"></div><div class="leg"><span><i style="background:var(--deep)"></i>Intereses</span><span><i style="background:var(--sky)"></i>Comisión</span></div></div>
+        <div class="card"><h4>Saldo pendiente por mes</h4><div class="svgc" id="balance"></div><div class="leg" id="balLeg"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="negocio"><div class="wrap">
+  <div class="head"><div><p class="over">02 · Análisis de negocio</p><h2>Por qué funciona un broker de crédito pyme</h2></div><p>El problema, cómo se crea valor para cada lado del mercado y cómo gana dinero el broker.</p></div>
+  <div class="biz">
+    <div class="card"><h4>Problema de negocio</h4><p>La pyme pierde semanas visitando instituciones una por una, compara solo la tasa y termina con un crédito caro o rechazado. Las instituciones, por su lado, gastan mucho en encontrar pymes que sí califican.</p></div>
+    <div class="card"><h4>Propuesta de valor</h4><ul><li><b>Pyme:</b> una sola solicitud, ofertas comparadas por costo real y acompañamiento hasta el desembolso.</li><li><b>Institución:</b> solicitudes precalificadas, con expediente completo.</li></ul></div>
+    <div class="card"><h4>Modelo de ingresos</h4><p>Comisión por colocación pagada por la institución sobre el monto desembolsado. Para la pyme el servicio es gratuito. Ingreso adicional por consultoría de reestructura.</p></div>
+    <div class="card wide"><h4>Cómo fluye el valor</h4>
+      <div class="flowm"><div class="nd"><b>Pyme</b>necesidad y expediente</div><div class="ar">solicitud →<br>← ofertas</div><div class="nd core"><b>Broker</b>precalifica, compara y acompaña</div><div class="ar">expediente →<br>← comisión</div><div class="nd"><b>Instituciones</b>SOFOM, SOFIPO, banca y fintech</div></div></div>
+    <div class="card"><h4>Métrica norte</h4><p style="font-size:18px;font-weight:800">Monto colocado por mes</p><p class="muted" style="margin-top:6px">Acompañada de tasa de aprobación, días a desembolso y ahorro promedio frente a la oferta más cara.</p></div>
+    <div class="card"><h4>Palancas de valor</h4>
+      <div class="lever"><b>A</b><span><strong>Ingreso:</strong> comisión por cada crédito colocado.</span></div>
+      <div class="lever"><b>B</b><span><strong>Costo evitado:</strong> la pyme paga menos intereses y comisiones.</span></div>
+      <div class="lever"><b>E</b><span><strong>Ciclo:</strong> menos días entre la solicitud y el desembolso.</span></div></div>
+    <div class="card"><h4>Estructura de costos</h4><ul><li>Equipo comercial y de análisis de crédito.</li><li>Consultas a buró y validación de identidad.</li><li>Plataforma, integraciones y firma digital.</li><li>Cumplimiento regulatorio y auditoría.</li></ul></div>
+    <div class="card"><h4>Segmentos</h4><ul><li>Micro y pequeña empresa con ventas recurrentes.</li><li>Negocios con más de un año de operación.</li><li>Destinos: capital de trabajo, inversión y reestructura de deuda.</li></ul></div>
+    <div class="card wide"><h4>Riesgos y mitigación</h4>
+      <table class="risk-t"><thead><tr><th>Riesgo</th><th>Nivel</th><th>Mitigación</th></tr></thead><tbody>
+        <tr><td>Conflicto de interés: recomendar por comisión y no por costo</td><td><span class="lv h">Alto</span></td><td>Ordenar siempre por CAT y mostrar todas las ofertas, también las que no convienen al broker.</td></tr>
+        <tr><td>Sobreendeudamiento de la pyme</td><td><span class="lv h">Alto</span></td><td>Regla de capacidad de pago: la mensualidad no supera un porcentaje de las ventas.</td></tr>
+        <tr><td>Dependencia de pocas instituciones</td><td><span class="lv m">Medio</span></td><td>Red diversificada por tipo de institución y destino del crédito.</td></tr>
+        <tr><td>Cumplimiento y transparencia</td><td><span class="lv m">Medio</span></td><td>Mostrar CAT, comisiones y condiciones antes de cualquier firma.</td></tr>
+      </tbody></table></div>
+    <div class="card"><h4>Decisión recomendada</h4><p>Lanzar el comparador con precalificación, construir confianza con transparencia total de costos y, después, digitalizar el expediente para reducir los días a desembolso.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="producto"><div class="wrap">
+  <div class="head"><div><p class="over">03 · Análisis de producto</p><h2>Alcance y parámetros</h2></div><p>Qué hace el producto, qué deja fuera y las reglas que gobiernan cada recomendación.</p></div>
+  <div class="scope">
+    <div class="card"><h3><span class="ic in">✓</span>Dentro del alcance</h3><ul id="sIn"></ul></div>
+    <div class="card"><h3><span class="ic out">✕</span>Fuera del alcance</h3><ul id="sOut"></ul></div>
+  </div>
+  <div class="params" id="params"></div>
+</div></section>
+
+<section class="block" id="matriz"><div class="wrap">
+  <div class="head"><div><p class="over">04 · Priorización</p><h2>Matriz impacto × esfuerzo</h2></div><p>Funcionalidades del producto, las de la primera versión y las siguientes, priorizadas por impacto y esfuerzo.</p></div>
+  <div class="card">
+    <div class="mxt"><h3>Funcionalidades del broker</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sample">Valoración ilustrativa</span><div class="seg" id="mxSeg"><button type="button" data-v="mx" aria-pressed="true">Matriz</button><button type="button" data-v="rk" aria-pressed="false">Ranking</button></div></div></div>
+    <div class="mxw">
+      <div>
+        <div class="rank hide" id="rank"></div>
+        <div class="mx" id="mxBox">
+          <div class="ylab"><span>bajo</span><b>Impacto</b><span>alto</span></div>
+          <div class="plot" id="plot">
+            <div class="qd tl"><b>Ganancias rápidas</b><span>Hacer primero</span></div>
+            <div class="qd tr"><b>Apuestas estratégicas</b><span>Planear por fases</span></div>
+            <div class="qd bl"><b>Mejoras puntuales</b><span>Si sobra capacidad</span></div>
+            <div class="qd br"><b>Evitar</b><span>No priorizar ahora</span></div>
+          </div>
+          <div class="xlab"><span>bajo</span><b>Esfuerzo</b><span>alto</span></div>
+        </div>
+        <div class="mxleg"><span><i style="background:var(--navy)"></i>Versión 1</span><span><i style="background:#fff;border:2px dashed var(--navy)"></i>Siguientes versiones</span></div>
+      </div>
+      <div class="opp" id="opp" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="trayectoria"><div class="wrap">
+  <div class="head"><div><p class="over">05 · Trayectoria</p><h2>De la consultoría al broker digital</h2></div><p>Cómo evolucionó el negocio entre 2019 y 2023, de asesorar pymes una por una a una plataforma de corretaje de crédito.</p></div>
+  <div class="card"><div class="road" id="road"></div><div class="rdet" id="rdet" aria-live="polite"></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b style="font-size:20px">Leonardo Pablo · AI Product Manager</b>
+  <p>Caso de producto construido como parte de mi portafolio. Cifras e instituciones ficticias.</p>
+  <div class="cta" style="margin-top:18px"><a class="btn wh" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Volver al portafolio</a></div>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);return n}
+function mx(v){return v.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0})}
+function sh(v){return v>=1e6?(v/1e6).toLocaleString('es-MX',{maximumFractionDigits:1})+' M':Math.round(v/1e3)+' mil'}
+
+/* ---------- fictional lenders ---------- */
+var LENDERS=[
+ {n:'Banco Delta',k:'Banca comercial',rate:.17,com:.01,min:500000,max:10000000,maxT:48,days:20,score:'alto',age:2,sales:10000000,dest:['cap','inv','rees'],c:'#0c4a6e'},
+ {n:'Caja Beta',k:'SOFIPO',rate:.21,com:.015,min:50000,max:1000000,maxT:24,days:10,score:'medio',age:1,sales:1000000,dest:['cap','inv'],c:'#0369a1'},
+ {n:'Arrendadora Épsilon',k:'Arrendadora · equipo',rate:.19,com:.02,min:200000,max:5000000,maxT:60,days:12,score:'medio',age:1,sales:3000000,dest:['inv'],c:'#0ea5e9'},
+ {n:'Financiera Alfa',k:'SOFOM',rate:.24,com:.025,min:100000,max:3000000,maxT:36,days:5,score:'medio',age:1,sales:2000000,dest:['cap','inv','rees'],c:'#38bdf8'},
+ {n:'Fintech Gamma',k:'Fintech',rate:.32,com:.03,min:20000,max:800000,maxT:18,days:2,score:'bajo',age:.5,sales:500000,dest:['cap'],c:'#7dd3fc'}];
+var SC={alto:0,medio:1,bajo:2},ADJ={alto:-.02,medio:0,bajo:.04},PNAME={cap:'capital de trabajo',inv:'inversión',rees:'reestructura'};
+var purpose='cap',score='medio';
+function pay(P,r,n){var i=r/12;return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
+function cat(net,pm,n){var lo=0,hi=.2;for(var k=0;k<80;k++){var mid=(lo+hi)/2,pv=0;for(var t=1;t<=n;t++)pv+=pm/Math.pow(1+mid,t);if(pv>net)lo=mid;else hi=mid}return Math.pow(1+(lo+hi)/2,12)-1}
+function evalL(L,P,n,sales,age){
+  var why=[];
+  if(L.dest.indexOf(purpose)<0)why.push('no financia '+PNAME[purpose]);
+  if(P<L.min)why.push('monto mínimo '+sh(L.min));
+  if(P>L.max)why.push('monto máximo '+sh(L.max));
+  if(n>L.maxT)why.push('plazo máximo '+L.maxT+' meses');
+  if(SC[score]>SC[L.score])why.push('pide historial '+({alto:'bueno',medio:'regular',bajo:'limitado'})[L.score]);
+  if(age<L.age)why.push('pide '+(L.age>=1?L.age+' año(s)':'6 meses')+' de antigüedad');
+  if(sales<L.sales)why.push('ventas mínimas '+sh(L.sales));
+  var r=Math.max(.08,L.rate+ADJ[score]),pm=pay(P,r,n),interest=pm*n-P,comm=P*L.com,capOk=pm<=sales/12*.3;
+  if(!capOk&&!why.length)why.push('la mensualidad supera 30% de las ventas mensuales');
+  return {L:L,ok:!why.length,why:why,r:r,pm:pm,interest:interest,comm:comm,total:interest+comm,cat:cat(P-comm,pm,n)};
+}
+var selIdx=null;
+function render(){
+  var P=+$('amt').value,n=+$('term').value,sales=+$('sales').value,age=+$('age').value;
+  $('oAmt').textContent=mx(P);$('oTerm').textContent=n+' meses';$('oSales').textContent=mx(sales);
+  var R=LENDERS.map(function(L){return evalL(L,P,n,sales,age)});
+  var ok=R.filter(function(x){return x.ok}).sort(function(a,b){return a.cat-b.cat});
+  var no=R.filter(function(x){return !x.ok});
+  var all=ok.concat(no);
+  if(selIdx===null||!ok.some(function(x){return x.L.n===selIdx}))selIdx=ok.length?ok[0].L.n:null;
+  /* best cards */
+  var b=clear($('best'));
+  if(ok.length){
+    var cheap=ok[0],fast=ok.slice().sort(function(a,c){return a.L.days-c.L.days})[0],worst=ok[ok.length-1];
+    [['main','Mejor costo total',cheap.L.n,'CAT '+(cheap.cat*100).toFixed(1)+'% · '+mx(cheap.pm)+' al mes'],['','Más rápido',fast.L.n,fast.L.days+' días a desembolso'],['','Ahorro vs. opción más cara',ok.length>1?mx(worst.total-cheap.total):'—',ok.length>1?'frente a '+worst.L.n:'solo hay una oferta']].forEach(function(x){var c=el('div','bcard '+x[0]);c.appendChild(el('span','',x[1]));c.appendChild(el('b','',x[2]));c.appendChild(el('small','',x[3]));b.appendChild(c)});
+  } else {var c=el('div','bcard main');c.style.gridColumn='1/-1';c.appendChild(el('span','','Sin ofertas'));c.appendChild(el('b','','Ninguna institución califica con estos datos'));c.appendChild(el('small','','Prueba otro monto, plazo o destino.'));b.appendChild(c)}
+  /* table */
+  var t=clear($('cmp')),th=el('thead'),tr=el('tr');[['Institución',''],['Estatus',''],['Tasa anual','r'],['CAT aprox.','r'],['Pago mensual','r'],['Costo total','r'],['Días','r']].forEach(function(h){tr.appendChild(el('th',h[1],h[0]))});th.appendChild(tr);t.appendChild(th);
+  var tb=el('tbody');
+  all.forEach(function(x,i){var r=el('tr',(x.ok?'':'no')+(x.L.n===selIdx?' sel':''));var a=el('td','inst');a.appendChild(el('b','',x.L.n));a.appendChild(el('small','',x.L.k));r.appendChild(a);
+    var s=el('td');s.appendChild(el('span','tagx '+(x.ok?(i===0?'top':'ok'):'no'),x.ok?(i===0?'Recomendada':'Califica'):'No califica'));if(!x.ok){var w=el('div','muted',x.why[0]);s.appendChild(w)}r.appendChild(s);
+    [(x.r*100).toFixed(1)+'%',x.ok?(x.cat*100).toFixed(1)+'%':'—',x.ok?mx(x.pm):'—',x.ok?mx(x.total):'—',String(x.L.days)].forEach(function(v){r.appendChild(el('td','r',v))});
+    if(x.ok)r.addEventListener('click',function(){selIdx=x.L.n;render()});tb.appendChild(r)});
+  t.appendChild(tb);
+  /* why */
+  var w=$('why');
+  if(ok.length){var c0=ok[0];w.innerHTML='<b>Recomendación del broker:</b> '+c0.L.n+' tiene el menor CAT entre las '+ok.length+' instituciones donde calificas. '+(no.length?no.length+' no califican por sus reglas de monto, plazo, destino o historial; se muestran para que la comparación sea completa.':'Todas las instituciones califican.')}
+  else w.innerHTML='<b>Sin ofertas:</b> ninguna institución acepta esta combinación. Un broker propondría ajustar monto o plazo, o preparar el expediente para mejorar el historial.';
+  /* cost bars */
+  var cb=clear($('costBars'));var m=Math.max.apply(null,ok.map(function(x){return x.total}).concat([1]));
+  ok.forEach(function(x){var r=el('div','hb');r.appendChild(el('span','',x.L.n));var trk=el('div','tr');trk.style.display='flex';var f1=el('div','fl int');f1.style.width=(x.interest/m*100)+'%';f1.style.borderRadius='8px 0 0 8px';var f2=el('div','fl');f2.style.width=(x.comm/m*100)+'%';f2.style.borderRadius='0';trk.appendChild(f1);trk.appendChild(f2);r.appendChild(trk);r.appendChild(el('output','',sh(x.total)));r.title=x.L.n+': intereses '+mx(x.interest)+' · comisión '+mx(x.comm);cb.appendChild(r)});
+  if(!ok.length)cb.appendChild(el('p','muted','Sin ofertas que comparar.'));
+  /* balance chart */
+  drawBal(ok,P,n);
+}
+function drawBal(ok,P,n){
+  var W=520,H=220,pl=48,pr=10,pt=10,pb=26,iw=W-pl-pr,ih=H-pt-pb,g='';
+  for(var i=0;i<=4;i++){var y=pt+ih-ih*i/4;g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#e3e6ea"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#8a919b">'+sh(P*i/4)+'</text>'}
+  [0,Math.round(n/2),n].forEach(function(m){g+='<text x="'+(pl+iw*m/n)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#525a66">mes '+m+'</text>'});
+  var lg=clear($('balLeg'));
+  ok.forEach(function(x){var i=x.r/12,bal=P,pts=[pl+','+(pt)];for(var t=1;t<=n;t++){bal=bal*(1+i)-x.pm;pts.push((pl+iw*t/n)+','+(pt+ih-ih*Math.max(bal,0)/P))}var sel=x.L.n===selIdx;g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+x.L.c+'" stroke-width="'+(sel?3.5:1.8)+'" opacity="'+(sel?1:.55)+'"/>';var s=el('span');var ic=el('i');ic.style.background=x.L.c;s.appendChild(ic);s.appendChild(document.createTextNode(x.L.n));lg.appendChild(s)});
+  $('balance').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Saldo pendiente" style="font-family:inherit">'+g+'</svg>';
+}
+function pills(id,set){[].slice.call($(id).querySelectorAll('button')).forEach(function(b){b.addEventListener('click',function(){[].slice.call($(id).querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});set(b.dataset.v);render()})})}
+pills('purpose',function(v){purpose=v});pills('score',function(v){score=v});
+['amt','term','sales','age'].forEach(function(id){$(id).addEventListener('input',render)});
+render();
+
+/* ---------- scope & params ---------- */
+var IN=[['Precalificación','reglas de cada institución antes de solicitar'],['Comparación por CAT y costo total','no solo por tasa'],['Tres destinos de crédito','capital de trabajo, inversión y reestructura'],['Regla de capacidad de pago','evita recomendar mensualidades impagables'],['Integración del expediente','un solo expediente para varias instituciones'],['Acompañamiento hasta el desembolso','seguimiento de cada solicitud']];
+var OUT=[['Otorgar el crédito','la decisión y el fondeo son de la institución'],['Fijar tasas','las define cada institución'],['Cobranza','la gestiona la institución'],['Crédito al consumo','solo personas morales y con actividad empresarial'],['Asesoría fiscal','se deriva a especialistas']];
+function li(L,c,id){var ul=$(id);L.forEach(function(x){var l=el('li');l.appendChild(el('span','ic '+c,c==='in'?'✓':'✕'));var s=el('span');s.appendChild(document.createTextNode(x[0]));s.appendChild(el('small','',x[1]));l.appendChild(s);ul.appendChild(l)})}
+li(IN,'in','sIn');li(OUT,'out','sOut');
+var PR=[['Orden','Criterio de recomendación','Se ordena por CAT entre las ofertas elegibles. La comisión que recibe el broker nunca cambia el orden.'],['Elegibilidad','Reglas por institución','Monto, plazo, destino, antigüedad, ventas e historial crediticio.'],['Capacidad','Límite de pago','La mensualidad no supera 30% de las ventas mensuales.'],['Precio','Ajuste por historial','Bueno −2 pp, regular sin ajuste, limitado +4 pp sobre la tasa base.'],['Transparencia','Qué se muestra','Tasa, CAT, comisiones, costo total y por qué no califica en cada institución.'],['Ingreso','Comisión del broker','Porcentaje del monto colocado, pagado por la institución, sin costo para la pyme.']];
+var pp=$('params');PR.forEach(function(p){var c=el('div','param');c.appendChild(el('span','k',p[0]));c.appendChild(el('b','',p[1]));c.appendChild(el('p','',p[2]));pp.appendChild(c)});
+
+/* ---------- matrix ---------- */
+var O=[
+ ['Comparador por CAT',4.6,2.0,1,'La pyme compara solo la tasa, institución por institución.','Todas las ofertas en una pantalla, ordenadas por costo real.','Es el corazón de la propuesta de valor y usa reglas simples.'],
+ ['Precalificación automática',4.4,2.6,1,'Solicitudes rechazadas después de semanas.','La pyme sabe dónde califica antes de solicitar.','Sube la tasa de aprobación, que es lo que paga el modelo.'],
+ ['Expediente único digital',4.0,3.4,1,'Los mismos documentos se entregan varias veces.','Un expediente que se comparte con cada institución.','Reduce días a desembolso; requiere integraciones y seguridad.'],
+ ['Calculadora de capacidad de pago',3.4,1.4,1,'Créditos que la pyme no puede pagar.','Alerta cuando la mensualidad es excesiva.','Barato y protege la reputación del broker.'],
+ ['Seguimiento de solicitudes',3.2,2.2,1,'La pyme llama para preguntar cómo va su trámite.','Estatus visible en cada etapa.','Mejora la experiencia y libera al equipo comercial.'],
+ ['Scoring alternativo con ventas',4.3,4.2,2,'Pymes sin historial quedan fuera.','Evaluación con flujo de ventas y facturación.','Abre un segmento grande, pero exige datos y acuerdos con instituciones.'],
+ ['Firma digital y desembolso',3.6,3.8,2,'Firma presencial y semanas de espera.','Contrato y desembolso en línea.','Valor alto; depende de cada institución.'],
+ ['Alertas de reestructura',3.1,2.8,2,'La pyme sigue pagando una deuda cara.','Aviso cuando hay una oferta mejor para refinanciar.','Genera recompra y lealtad a bajo costo.'],
+ ['Marketplace con API',2.6,4.5,2,'Integración manual con cada institución.','Instituciones conectadas por API.','Escala, pero no se justifica con pocas instituciones.']];
+var oSel=0,mxMode='mx';
+function quad(o){return o[1]>=3?(o[2]<3?'Ganancia rápida':'Apuesta estratégica'):(o[2]<3?'Mejora puntual':'Evitar')}
+function renderMx(){
+  $('rank').classList.toggle('hide',mxMode!=='rk');$('mxBox').classList.toggle('hide',mxMode!=='mx');
+  var plot=$('plot');[].slice.call(plot.querySelectorAll('.dot')).forEach(function(n){n.remove()});
+  O.forEach(function(o,i){var b=el('button','dot'+(o[3]===2?' v2':''),String(i+1));b.type='button';b.style.left=((o[2]-.5)/5*100)+'%';b.style.bottom=((o[1]-.5)/5*100)+'%';b.title=o[0];b.setAttribute('aria-label',(i+1)+'. '+o[0]);b.setAttribute('aria-pressed',String(i===oSel));b.addEventListener('click',function(){oSel=i;renderMx()});plot.appendChild(b)});
+  var rk=clear($('rank'));rk.appendChild(el('p','muted','Prioridad = impacto ÷ esfuerzo'));
+  var s=O.map(function(o,i){return {o:o,i:i,v:o[1]/o[2]}}).sort(function(a,b){return b.v-a.v}),m=s[0].v;
+  s.forEach(function(x){var b=el('button','rk');b.type='button';b.setAttribute('aria-pressed',String(x.i===oSel));b.appendChild(el('span','n'+(x.o[3]===2?' v2':''),String(x.i+1)));b.appendChild(el('span','',x.o[0]));var tr=el('span','tr');var f=el('span','fl');f.style.width=(x.v/m*100)+'%';tr.appendChild(f);b.appendChild(tr);b.appendChild(el('output','',x.v.toFixed(1)));b.addEventListener('click',function(){oSel=x.i;renderMx()});rk.appendChild(b)});
+  var o=O[oSel],box=clear($('opp'));
+  box.appendChild(el('span','st',o[3]===1?'Versión 1':'Siguientes versiones'));box.appendChild(el('h3','',(oSel+1)+'. '+o[0]));
+  var shf=el('div','shift');var a=el('div');a.appendChild(el('small','','Hoy'));a.appendChild(document.createTextNode(o[4]));shf.appendChild(a);shf.appendChild(el('span','a','→'));var b2=el('div','to');b2.appendChild(el('small','','Con el broker'));b2.appendChild(document.createTextNode(o[5]));shf.appendChild(b2);box.appendChild(shf);
+  var ms=el('div','meters');[['imp','Impacto',o[1]],['','Esfuerzo',o[2]]].forEach(function(q){var r=el('div','meter'+(q[0]?' imp':''));r.appendChild(el('span','',q[1]));var tr=el('div','track');var fi=el('div','fill');fi.style.width=(q[2]/5*100)+'%';tr.appendChild(fi);r.appendChild(tr);r.appendChild(el('output','',q[2].toFixed(1)));ms.appendChild(r)});box.appendChild(ms);
+  box.appendChild(el('span','quad',quad(o)));box.appendChild(el('p','whyx',o[6]));
+}
+[].slice.call($('mxSeg').querySelectorAll('button')).forEach(function(b){b.addEventListener('click',function(){[].slice.call($('mxSeg').querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});mxMode=b.dataset.v;renderMx()})});
+renderMx();
+
+/* ---------- roadmap ---------- */
+var RD=[
+ ['Fundación','2019',['Firma de consultoría financiera para pymes.','Primeros clientes: capital de trabajo e inversión.'],['Oferta de consultoría','Primeros casos de éxito'],'Las pymes no necesitan solo dinero: necesitan entender qué crédito les conviene.'],
+ ['Producto de crédito','2019–2020',['Visión y roadmap del producto de crédito pyme.','Propuesta de valor, precios y métricas de éxito.'],['Roadmap de producto','Modelo de precios'],'Definir métricas desde el inicio evitó crecer sin saber si se ganaba dinero.'],
+ ['Alianzas','2020–2021',['Alianzas con SOFOM, SOFIPO y SOFOL.','Reglas de elegibilidad por institución.'],['Red de instituciones','Matriz de elegibilidad'],'Cada institución tiene un apetito distinto; conocerlo es el verdadero activo del broker.'],
+ ['Plataforma de corretaje','2021–2022',['Lanzamiento de la plataforma de corretaje de crédito.','Expediente único y comparación de ofertas.'],['Plataforma en operación','Proceso de precalificación'],'Digitalizar el expediente redujo más días que cualquier otra mejora.'],
+ ['Product-market fit','2022',['Segmentación de clientes y expansión de canales.','Estrategias de monetización.'],['Segmentos priorizados','Nuevos canales'],'El segmento correcto importa más que el número de instituciones.'],
+ ['Gobierno y escala','2023',['Gobierno financiero, control interno y gestión de riesgo.','Debida diligencia en cada colocación.'],['Marco de control interno','Modelo de FP&A'],'Escalar sin control interno multiplica los riesgos, no los ingresos.']];
+var rSel=3;
+function renderRoad(){var road=clear($('road'));RD.forEach(function(r,i){var b=el('button','rs');b.type='button';b.setAttribute('aria-pressed',String(i===rSel));b.appendChild(el('span','d',String(i+1)));b.appendChild(el('b','',r[0]));b.appendChild(el('small','',r[1]));b.addEventListener('click',function(){rSel=i;renderRoad()});road.appendChild(b)});
+  var r=RD[rSel],d=clear($('rdet'));[['Qué se hizo',r[2]],['Entregables',r[3]],['Aprendizaje',r[4]]].forEach(function(x){var c=el('div');c.appendChild(el('h4','',x[0]));if(Array.isArray(x[1])){var ul=el('ul');x[1].forEach(function(t){ul.appendChild(el('li','',t))});c.appendChild(ul)}else c.appendChild(el('p','',x[1]));d.appendChild(c)})}
+renderRoad();
+})();
+</script>
+</body>
+</html>
