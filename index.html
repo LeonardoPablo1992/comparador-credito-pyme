@@ -206,11 +206,23 @@ footer p{color:#44403c;margin-top:6px}
 @media (max-width:900px){.hero .wrap,.head,.calc,.charts,.biz,.scope,.mxw,.rdet{grid-template-columns:1fr}.biz .wide{grid-column:auto}.best{grid-template-columns:1fr}.road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.road::before{display:none}.flowm{grid-template-columns:1fr;gap:6px}.hero h1{font-size:40px}}
 @media (max-width:560px){.wrap{padding:0 16px}.params{grid-template-columns:1fr}.head h2{font-size:27px}.plot{aspect-ratio:1/1}.qd span{display:none}.shift{grid-template-columns:1fr}.hb{grid-template-columns:90px 1fr 80px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* arrow motif */
+body{background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fef3c7%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20330%20C110%20335%20190%20300%20215%20235%20C232%20190%20205%20160%20178%20172%20C150%20185%20160%20232%20205%20236%20C262%20241%20300%20170%20325%20110%20C335%2085%20342%2062%20348%2042%22/%3E%3Cpath%20d%3D%22M318%2062%20L348%2040%20L366%2074%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right -120px bottom -80px / 640px fixed}
+body>main{position:relative}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-30px;width:620px;height:620px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231c1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20330%20C110%20335%20190%20300%20215%20235%20C232%20190%20205%20160%20178%20172%20C150%20185%20160%20232%20205%20236%20C262%20241%20300%20170%20325%20110%20C335%2085%20342%2062%20348%2042%22/%3E%3Cpath%20d%3D%22M318%2062%20L348%2040%20L366%2074%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.12;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+footer{position:relative;overflow:hidden}
+footer::after{content:"";position:absolute;right:4%;top:-40px;width:300px;height:300px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231c1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20330%20C110%20335%20190%20300%20215%20235%20C232%20190%20205%20160%20178%20172%20C150%20185%20160%20232%20205%20236%20C262%20241%20300%20170%20325%20110%20C335%2085%20342%2062%20348%2042%22/%3E%3Cpath%20d%3D%22M318%2062%20L348%2040%20L366%2074%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.14;pointer-events:none}
+footer .wrap{position:relative;z-index:1}
+.brand .logo{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin-right:8px;border-radius:6px;background:#facc15 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231c1917%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20330%20C110%20335%20190%20300%20215%20235%20C232%20190%20205%20160%20178%20172%20C150%20185%20160%20232%20205%20236%20C262%20241%20300%20170%20325%20110%20C335%2085%20342%2062%20348%2042%22/%3E%3Cpath%20d%3D%22M318%2062%20L348%2040%20L366%2074%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/80%}
+.sep-arrow{display:block;width:64px;height:64px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23eab308%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20330%20C110%20335%20190%20300%20215%20235%20C232%20190%20205%20160%20178%20172%20C150%20185%20160%20232%20205%20236%20C262%20241%20300%20170%20325%20110%20C335%2085%20342%2062%20348%2042%22/%3E%3Cpath%20d%3D%22M318%2062%20L348%2040%20L366%2074%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.9}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top">Aceleradora de crédito pyme</a>
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Aceleradora de crédito pyme</a>
   <div class="links"><a href="#calculadora">Calculadora</a><a href="#negocio">Negocio</a><a href="#producto">Producto</a><a href="#matriz">Matriz</a><a href="#trayectoria">Trayectoria</a></div>
   <a class="brand" style="font-weight:700;font-size:14px" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Portafolio ↗</a>
 </div></nav>
